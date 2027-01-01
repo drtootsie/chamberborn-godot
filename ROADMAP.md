@@ -7,6 +7,6 @@ Inspired by *Enter the Gungeon x Hades*.
 - [x] **Gamepad-First InputMap & Autoloads:** Controller + keyboard actions (`move_*`, `action_*`, `pause`), `GameState`, `AudioManager`, and headless `test_runner.gd`.
 
 ## 2. Core Gameplay & Polish Bolts
-- [ ] **Twin-Stick Combat & Dodge Roll:** 360-degree aiming, active reload, i-frame dodge roll, and blank clears.
+- [x] **Twin-Stick Combat & Dodge Roll:** 360-degree aiming, active reload, i-frame dodge roll, and blank clears.
 - [ ] **Procedural Dungeon & Boons:** Room-by-room chamber generation, patron boons, and duo synergies.
 - [ ] **Arsenal, Foundry & Bosses:** Weapon aspects, equippable keepsakes, and multi-phase biome bosses.
