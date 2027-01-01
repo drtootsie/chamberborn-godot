@@ -1,10 +1,12 @@
 extends Node
 
+const WeaponAspectsScript := preload("res://scripts/arsenal/weapon_aspects.gd")
 const DungeonGeneratorScript := preload("res://scripts/dungeon/dungeon_generator.gd")
 const BoonCatalogScript := preload("res://scripts/dungeon/boon_catalog.gd")
 
 signal run_started
 signal score_changed(new_score: int)
+signal loadout_changed
 signal boon_applied(boon_id: String)
 signal player_stats_changed
 
@@ -13,6 +15,10 @@ var run_active: bool = false
 var score: int = 0
 var run_seed: int = 0
 
+var equipped_aspect_id: String = "aspect_vanguard"
+var equipped_keepsake_id: String = "keepsake_spent_casing"
+var keepsake_rank: int = 1
+var foundry_damage_level: int = 0
 var current_floor: int = 1
 var dungeon_data: Dictionary = {}
 var owned_boon_ids: Array[String] = []
@@ -40,6 +46,27 @@ func start_new_run(seed_value: int = -1) -> void:
 func add_score(delta: int) -> void:
 	score += delta
 	score_changed.emit(score)
+
+func equip_aspect(aspect_id: String) -> void:
+	equipped_aspect_id = aspect_id
+	loadout_changed.emit()
+
+func equip_keepsake(keepsake_id: String, rank: int = 1) -> void:
+	equipped_keepsake_id = keepsake_id
+	keepsake_rank = clampi(rank, 1, 3)
+	loadout_changed.emit()
+
+func upgrade_foundry_damage() -> void:
+	foundry_damage_level += 1
+	loadout_changed.emit()
+
+func get_effective_weapon_stats() -> Dictionary:
+	return WeaponAspectsScript.compute_effective_weapon_stats(
+		equipped_aspect_id,
+		equipped_keepsake_id,
+		keepsake_rank,
+		foundry_damage_level
+	)
 
 func apply_boon(boon_id: String) -> void:
 	if not owned_boon_ids.has(boon_id):
